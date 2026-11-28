@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light dark;
+  --background: #fafaf9;
+  --text: #222724;
+  --muted: #555e58;
+  --line: #dce1dd;
+  --accent: #32624e;
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --background: #161a18; --text: #edf0ee; --muted: #b5bfb9; --line: #3b453f; --accent: #a1c9b3; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--background); overflow-wrap: anywhere; }
+.wrap { width: min(calc(100% - 48px), 760px); margin-inline: auto; }
+header, footer { border-block-end: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-block: 18px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 650; text-decoration: none; }
+.brand img { display: block; width: 30px; height: 30px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+a { color: var(--accent); text-underline-offset: .22em; }
+nav a { text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { text-decoration: underline; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+main { padding-block: 49px 62px; }
+h1, h2, h3 { line-height: 1.4; }
+h1 { font-size: clamp(27px, 4vw, 34px); margin: 0 0 12px; }
+h2 { font-size: 21px; margin: 0 0 12px; }
+h3 { font-size: 16px; margin: 0 0 3px; }
+p { margin: 0 0 12px; }
+p:last-child { margin-bottom: 0; }
+.meta, footer { color: var(--muted); font-size: 14px; }
+.lead { font-size: 19px; font-weight: 600; color: var(--accent); }
+section { margin-block-start: 30px; padding-block-start: 23px; border-block-start: 1px solid var(--line); }
+ul { padding-inline-start: 1.4em; margin-block: 8px 12px; }
+li + li { margin-top: 4px; }
+.features { margin: 0; }
+.features dt { font-weight: 650; }
+.features dd { margin: 0 0 12px; color: var(--muted); }
+details { padding-block: 10px; border-block-end: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 6px 0 0; padding-inline-start: 1em; }
+footer { border-block: 1px solid var(--line) 0; padding-block: 22px 34px; }
+@media (max-width: 480px) { main { padding-block-start: 34px; } }
